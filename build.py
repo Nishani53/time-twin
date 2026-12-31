@@ -72,6 +72,7 @@ def picture(name, c, t, a, b) -> Image.Image:
         d.rounded_rectangle((600 - w, yy - 22, 600 + w, yy + 22), 22, fill="white")
         d.text((600, yy), label, font=font("Text", 28), fill=SOFT, anchor="mm")
     d.text((40, 600), "Time Twin", font=font("Big", 30), fill=INK, anchor="lm")
+    d.text((600, 600), HOME.split("//")[1].rstrip("/"), font=font("Text", 26), fill=INK, anchor="mm")
     d.text((1160, 600), "Data: World Bank", font=font("Text", 26), fill=SOFT, anchor="rm")
     return im
 
@@ -91,7 +92,7 @@ def main() -> None:
     numbers = {}
     for c, s in w.series.items():
         ys = [y for k, y in w.keys if k == c]
-        numbers[c] = {"y": ys, "v": [[round(s[n][y], 2) for n in NAMES] for y in ys], "ok": "".join("1" if w.usable[w.place[(c, y)]] else "0" for y in ys)}
+        numbers[c] = {"y": ys, "v": [[round(s[n][y], 4) for n in NAMES] for y in ys], "ok": "".join("1" if w.usable[w.place[(c, y)]] else "0" for y in ys)}
         after = sorted(y for y in range(max(ys) + 1, max(ys) + 6) if any(y in s[n] for n in NAMES))
         numbers[c]["more"] = [[y, *(round(s[n][y], 2) if y in s[n] else None for n in NAMES)] for y in after]
     data = {"names": NAMES, "weights": [m[0] for m in MEASURES.values()], "log": [m[1] for m in MEASURES.values()], "mean": w.mean.tolist(), "sd": w.sd.tolist(),

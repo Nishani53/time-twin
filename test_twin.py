@@ -66,9 +66,14 @@ class Update(unittest.TestCase):
     def test_bad_numbers_are_refused(self):
         self.assertEqual(data.problems(RAW, RAW), [])
         wrong = copy.deepcopy(RAW)
-        wrong["np"][2020]["life"] = 700
+        wrong["np"][2020]["life"], wrong["mc"][2025]["income"] = 700, 254669.6
+        self.assertEqual(data.problems(wrong, RAW), [])          # one mistake is taken out, the rest is used
+        self.assertNotIn("life", wrong["np"][2020])
+        self.assertIn("income", wrong["mc"][2025])               # Monaco really is that rich
+        for y in range(1980, 2010):
+            wrong["np"][y]["life"] = 700
         self.assertTrue(data.problems(wrong, RAW))
-        half = {c: RAW[c] for c in list(RAW)[:90]}
+        half = {c: copy.deepcopy(RAW[c]) for c in list(RAW)[:90]}
         self.assertTrue(data.problems(half, RAW))
 
     def test_the_old_file_stays_when_the_world_bank_is_down(self):

@@ -31,6 +31,7 @@
       <label for="land">Choose a country</label>
       <select id="land">{{OPTIONS}}</select>
       <button type="button" id="any">Surprise me</button>
+      <a class="button" href="#share-box" id="to-card">Share</a>
     </div>
     <p id="how-close"></p>
   </section>
@@ -44,10 +45,23 @@
     <h2 id="side-title">Side by side</h2>
     <table id="side"></table>
     <p class="note" id="side-note"></p>
-    <div class="share">
-      <button type="button" id="send">Share this twin</button>
-      <a class="button" id="save" download>Save the picture</a>
-      <span id="said" role="status"></span>
+  </section>
+
+  <section id="share-box" class="share-box">
+    <a id="card-link"><img id="card" alt="" width="1200" height="630"></a>
+    <div>
+      <h2>Share this card</h2>
+      <p>Send it to a friend and ask what their country's twin is.</p>
+      <div class="share">
+        <button type="button" id="phone" hidden>Share the picture</button>
+        <a class="button" id="fb" target="_blank" rel="noopener">Facebook</a>
+        <a class="button" id="x" target="_blank" rel="noopener">X</a>
+        <a class="button" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="button" id="li" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="quiet" id="copy">Copy link</button>
+        <a class="button" id="save" download>Save the picture</a>
+      </div>
+      <p id="said" role="status"></p>
     </div>
   </section>
 
@@ -74,6 +88,7 @@
     <h2>Change the recipe</h2>
     <p>Which numbers should count? Switch some off and see if the twin changes.</p>
     <div class="recipe" id="recipe"></div>
+    <p class="note" id="changed" role="status"></p>
   </section>
 
   <section id="how" class="how">

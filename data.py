@@ -6,7 +6,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from twin import HERE, MEASURES, SMALL, World, read
+from twin import HERE, MEASURES, World, read
 
 CODES = {"income": "NY.GDP.PCAP.KD", "life": "SP.DYN.LE00.IN", "children": "SP.DYN.TFRT.IN", "childdeath": "SH.DYN.MORT",
          "farm": "NV.AGR.TOTL.ZS", "young": "SP.POP.0014.TO.ZS", "old": "SP.POP.65UP.TO.ZS", "people": "SP.POP.TOTL"}
@@ -36,16 +36,27 @@ def download(code: str, lands: dict) -> dict:
         page += 1
 
 
+def tidy(new: dict) -> list:
+    """Take out single numbers that cannot be true, so that one mistake does not stop the whole update."""
+    gone = []
+    for c, ys in new.items():
+        for y, v in ys.items():
+            for m, (_, _, low, high) in MEASURES.items():
+                if m in v and not low <= v[m] <= high:
+                    gone.append(f"{m} {c} {y}: {v.pop(m)}")
+    return gone
+
+
 def problems(new: dict, old: dict) -> list:
     """Reasons not to use the new file."""
-    bad = []
-    for m, (_, _, low, high) in MEASURES.items():
+    gone = tidy(new)
+    if gone:
+        print(f"::notice::left out {len(gone)} impossible numbers, for example {gone[0]}")
+    bad = [f"{len(gone)} impossible numbers, for example {gone[0]}"] if len(gone) > 20 else []
+    for m in MEASURES:
         n, o = (sum(m in v for ys in d.values() for v in ys.values()) for d in (new, old))
         if n < .97 * o:
             bad.append(f"{m}: only {n} numbers, there were {o}")
-        off = [(c, y, v[m]) for c, ys in new.items() for y, v in ys.items() if m in v and not low <= v[m] <= high]
-        if off:
-            bad.append(f"{m}: impossible numbers, for example {off[0]}")
     if not bad:
         a, b = World(new), World(old)
         if len(a.latest) < len(b.latest) - 5:

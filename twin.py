@@ -18,7 +18,7 @@ import numpy as np
 
 HERE = Path(__file__).parent
 #            name           weight  log    lowest and highest value that can be true
-MEASURES = {"income":      (1.5, True,  50, 250000),
+MEASURES = {"income":      (1.5, True,  50, 500000),
             "life":        (1.0, False, 10, 90),
             "children":    (1.0, False, .4, 10),
             "childdeath":  (0.7, True,  .5, 1000),

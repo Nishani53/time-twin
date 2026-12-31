@@ -134,8 +134,8 @@
     $("past-title").textContent = "Who looks like " + name(c) + " did?"; $("past-text").textContent = "These countries today are close to " + name(c) + "\u2019s own past.";
     past.slice(0, 5).forEach(function (x) { $("past").append(item(x[0], [el("b", { textContent: name(x[0]) }), " today, like " + name(c) + " in " + x[1]])); });
     var plain = on.every(function (w, i) { return w === D.weights[i]; });
-    $("save").hidden = $("send").hidden = !plain; $("save").href = link(c) + "twin.png"; $("save").download = "time-twin-" + D.lands[c].slug + ".png";
-    $("said").textContent = plain ? "" : "You changed the recipe. Switch everything on again to share.";
+    $("share-box").hidden = $("to-card").hidden = !plain; if (plain) share(c, T);
+    $("changed").textContent = plain ? "" : "You changed the recipe. The card to share comes back when everything is switched on again.";
     document.title = $("say").textContent.replace(/\.$/, "");
   }
   function go(c, push) {
@@ -157,10 +157,25 @@
       $("recipe").append(el("label", {}, [b, WHAT[n][0]]));
     });
   }
-  function send() {
-    var text = $("say").textContent, url = link(here);
-    if (navigator.share && matchMedia("(pointer:coarse)").matches) { navigator.share({ title: "Time Twin", text: text, url: url }).catch(function () { }); return; }
-    navigator.clipboard.writeText(text + " " + url).then(function () { $("said").textContent = "Copied. Paste it anywhere."; }, function () { $("said").textContent = url; });
+  var file = null;                                   /* the picture, ready for the share menu of a phone */
+  function share(c, t) {
+    var url = link(c), text = $("say").textContent, ask = text + " What is your country's twin?", e = encodeURIComponent, pic = url + "twin.png";
+    $("card").src = $("card-link").href = $("save").href = pic; $("card").alt = text; $("save").download = "time-twin-" + D.lands[c].slug + ".png"; $("said").textContent = "";
+    $("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + e(url);
+    $("x").href = "https://twitter.com/intent/tweet?text=" + e(ask) + "&url=" + e(url);
+    $("wa").href = "https://wa.me/?text=" + e(ask + " " + url);
+    $("li").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + e(url);
+    file = null; $("phone").hidden = true;
+    if (navigator.canShare && matchMedia("(pointer:coarse)").matches) fetch(pic).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var f = new File([b], "time-twin-" + D.lands[c].slug + ".png", { type: "image/png" });
+      if (here === c && navigator.canShare({ files: [f] })) { file = f; $("phone").hidden = false; }
+    }).catch(function () { });
+  }
+  function send() { if (file) navigator.share({ files: [file], text: $("say").textContent + " " + link(here) }).catch(function () { }); }
+  function copy() {
+    var url = link(here), say = function (t) { return function () { $("said").textContent = t; }; };
+    if (!navigator.clipboard) return say(url)();
+    navigator.clipboard.writeText(url).then(say("Copied. Paste it anywhere."), say(url));
   }
   Promise.all(["data.json", "map.json"].map(function (f) { return fetch(new URL(f, root)).then(function (r) { if (!r.ok) throw 0; return r.json(); }); })).then(function (r) {
     D = r[0]; M = r[1]; on = D.weights.slice();
@@ -168,7 +183,7 @@
     world(); recipe();
     $("land").addEventListener("change", function () { go(this.value, true); });
     $("any").addEventListener("click", function () { var k = Object.keys(D.lands).filter(function (c) { return D.lands[c].latest && c !== here; }); go(k[Math.floor(Math.random() * k.length)], true); });
-    $("send").addEventListener("click", send);
+    $("phone").addEventListener("click", send); $("copy").addEventListener("click", copy);
     addEventListener("popstate", function (e) { go(e.state && e.state.c || first); });
     var first = document.body.dataset.code || guess();
     go(first); window.TT = { twins: twins, D: D };
