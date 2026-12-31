@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{ABOUT}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Time Twin">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{ABOUT}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{PICTURE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='10' fill='%23B8135B'/%3E%3Ccircle cx='21' cy='16' r='10' fill='%230A5AA6' fill-opacity='.85'/%3E%3C/svg%3E">
+<link rel="preload" href="{{ROOT}}big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ROOT}}style.css?{{STAMP}}">
+</head>
+<body data-root="{{ROOT}}" data-code="{{CODE}}">
+<header>
+  <a class="brand" href="{{ROOT}}">Time Twin</a>
+  <a href="#how">How it works</a>
+</header>
+<main>
+  <section class="hero" aria-live="polite">
+    <h1 id="say">{{SENTENCE}}</h1>
+    <div class="pick">
+      <label for="land">Choose a country</label>
+      <select id="land">{{OPTIONS}}</select>
+      <button type="button" id="any">Surprise me</button>
+    </div>
+    <p id="how-close"></p>
+  </section>
+
+  <figure class="map">
+    <svg id="map" role="img" aria-label="World map. Choose a country to see its twin."></svg>
+    <figcaption>Click any country on the map. Borders are simplified.</figcaption>
+  </figure>
+
+  <section>
+    <h2 id="side-title">Side by side</h2>
+    <table id="side"></table>
+    <p class="note" id="side-note"></p>
+    <div class="share">
+      <button type="button" id="send">Share this twin</button>
+      <a class="button" id="save" download>Save the picture</a>
+      <span id="said" role="status"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="next-title">What happened next</h2>
+    <p id="next-text"></p>
+    <div class="charts" id="charts"></div>
+    <p class="note">This is what happened to the twin. It is not a forecast: when we tested the idea on the past, twins were no better than a simple average at guessing future income.</p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Next nearest matches</h2>
+      <ol id="others" class="list"></ol>
+    </div>
+    <div id="past-box">
+      <h2 id="past-title">Seen from the other side</h2>
+      <p id="past-text"></p>
+      <ul id="past" class="list"></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Change the recipe</h2>
+    <p>Which numbers should count? Switch some off and see if the twin changes.</p>
+    <div class="recipe" id="recipe"></div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <p>Seven numbers describe each country in each year since 1960: income, life expectancy, children per woman, child deaths, farming, and the shares of young and old people. The page compares a country's newest numbers with every other country's past, and picks the closest match at least {{GAP}} years ago.</p>
+    <p>It works for {{COUNT}} countries. A twin must have at least {{BIG}} people, and years of sudden crisis are left out. Phones and internet are not used, because nobody had them in 1970. City share is not used, because each country decides for itself what counts as a city.</p>
+    <p>A twin has similar numbers. It does not have the same culture, history or future, and it does not mean that one country is ahead or behind.</p>
+    <p>Data: <a href="https://data.worldbank.org/">World Bank, World Development Indicators</a> (CC BY 4.0). Income is GDP per person in US dollars of 2015, so inflation is taken out. If the newest number of a measure is missing, the last one is used, at most two years old. Page made {{DATE}}. <a href="https://github.com/Nishani53/time-twin">Code and tests on GitHub</a>. Made by <a href="https://nareshkhanal.com.np/">Naresh Khanal</a>.</p>
+  </section>
+</main>
+<script src="{{ROOT}}app.js?{{STAMP}}" defer></script>
+</body>
+</html>
