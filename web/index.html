@@ -33,6 +33,15 @@
       <button type="button" id="any">Surprise me</button>
       <a class="button" href="#share-box" id="to-card">Share</a>
     </div>
+    <div class="options">
+      <fieldset id="by"><legend>Compare by</legend></fieldset>
+      <div class="when">
+        <label for="year">Year</label>
+        <input type="range" id="year" step="1">
+        <output id="year-now" for="year"></output>
+        <button type="button" class="quiet" id="play">Play the years</button>
+      </div>
+    </div>
     <p id="how-close"></p>
   </section>
 
@@ -70,8 +79,9 @@
   <section>
     <h2 id="next-title">What happened next</h2>
     <p id="next-text"></p>
+    <p class="note" id="next-own" hidden></p>
     <div class="charts" id="charts"></div>
-    <p class="note">This is what happened to the twin. It is not a forecast: when we tested the idea on the past, twins were no better than a simple average at guessing future income.</p>
+    <p class="note">This is what happened to the twin. It is not a forecast: when we tested the idea on the past, using all seven numbers, twins were no better than a simple average at guessing future income.</p>
   </section>
 
   <section class="two">
@@ -86,16 +96,10 @@
     </div>
   </section>
 
-  <section>
-    <h2>Change the recipe</h2>
-    <p>Which numbers should count? Switch some off and see if the twin changes.</p>
-    <div class="recipe" id="recipe"></div>
-    <p class="note" id="changed" role="status"></p>
-  </section>
-
   <section id="how" class="how">
     <h2>How it works</h2>
     <p>Seven numbers describe each country in each year since 1960: income, life expectancy, children per woman, child deaths, farming, and the shares of young and old people. The page compares a country's newest numbers with every other country's past, and picks the closest match at least {{GAP}} years ago.</p>
+    <p>You can also compare by one number only. Then the page looks at the last ten years as well, so a twin had the same level and was moving at the same speed.</p>
     <p>It works for {{COUNT}} countries. A twin must have at least {{BIG}} people, and years of sudden crisis are left out. Phones and internet are not used, because nobody had them in 1970. City share is not used, because each country decides for itself what counts as a city.</p>
     <p>A twin has similar numbers. It does not have the same culture, history or future, and it does not mean that one country is ahead or behind.</p>
     <p>Data: <a href="https://data.worldbank.org/">World Bank, World Development Indicators</a> (CC BY 4.0). Income is GDP per person in US dollars of 2015, so inflation is taken out. If the newest number of a measure is missing, the last one is used, at most two years old. Page made {{DATE}}. <a href="https://github.com/Nishani53/time-twin">Code and tests on GitHub</a>. Made by <a href="https://nareshkhanal.com.np/">Naresh Khanal</a>.</p>

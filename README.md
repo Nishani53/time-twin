@@ -32,6 +32,12 @@ Some choices, and why:
 - **No crisis years.** A year is left out if life expectancy fell by two years or more from its best level in the ten years before.
 - **Gaps** of up to three years are filled with a straight line. The newest number is carried forward for at most two years.
 
+## Choices on the page
+
+- **Compare by** one number, several, or everything. With one number only, the years 5 and 10 years before count too, so a twin had the same level and was moving at the same speed.
+- **Year:** go back to 1980 and see the twin of that time. The dotted line shows what really happened next.
+- The link in the address bar remembers the choices, for example `/time-twin/nepal/?by=life&year=1990`.
+
 ## How good is it?
 
 Run `python twin.py check` to repeat these tests.
